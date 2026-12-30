@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --color-enamel: #e6edf1;
+  --color-panel: #ffffff;
+  --color-ink: #10233a;
+  --color-soft: #4a5f75;
+  --color-line: #c5d3dd;
+  --color-water: #1546d8;
+  --color-water-dark: #0f36ab;
+  --color-water-pale: #dbe5fd;
+  --color-free: #0a7448;
+  --color-free-pale: #d8f0e4;
+  --color-wait: #b53d08;
+  --color-wait-pale: #fde8da;
+  --color-off: #6b7b8a;
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-enamel);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  button, [type="radio"], select, summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-water);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(16 35 58 / 0.55);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: progress;
+  }
+  .btn-main {
+    background: var(--color-water);
+    color: white;
+  }
+  .btn-main:hover:not(:disabled) {
+    background: var(--color-water-dark);
+  }
+  .btn-line {
+    border-color: var(--color-line);
+    background: var(--color-panel);
+    color: var(--color-ink);
+  }
+  .btn-line:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    border: 2px solid var(--color-line);
+    background: var(--color-panel);
+    font-size: 1rem;
+  }
+  .field:focus {
+    border-color: var(--color-water);
+    outline: none;
+  }
+  .panel {
+    background: var(--color-panel);
+    border-radius: 1.25rem;
+  }
+  .link {
+    color: var(--color-water);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@keyframes slosh {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+.slosh {
+  /* A few waves, then rest: an endless SVG animation repaints constantly and drains phones. */
+  animation: slosh 3.5s linear 4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slosh { animation: none; }
+}

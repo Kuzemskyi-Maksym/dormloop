@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.vercel
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+.local-db/
+docs/video/tmp/
+
+# The task description stays private
+PROMPT.md
+*.stackdump
