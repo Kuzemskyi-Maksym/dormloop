@@ -17,7 +17,7 @@ Dorm residents share a few washing machines and agree on the queue in a large gr
 ## Evidence
 
 <!-- EVIDENCE:START -->
-No survey data yet. The problem above is the author's own experience. The questionnaire is in [docs/survey.md](docs/survey.md); real results will go here with the number of answers and the dates.
+This is the author's own observation from living in a dorm. **No survey has been carried out yet**, so there are no figures on how many residents share the problem.
 <!-- EVIDENCE:END -->
 
 ## How it works

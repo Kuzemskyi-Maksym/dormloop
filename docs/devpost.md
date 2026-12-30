@@ -24,7 +24,7 @@ I live in a student dorm in Kyiv. Many of us share a few washing machines, and t
 
 ### Evidence
 
-[SURVEY: number of answers, dates, number of buildings, 2–3 results as "14 of 23". Say that one chat is not a representative sample. If there is no survey, write: "I did not manage to collect survey data, so this is my own experience."]
+This is my own observation from living in a dorm. I have not carried out a survey yet, so I cannot say how many residents share the problem. A pilot in one building is the way to find out.
 
 ### What it does
 

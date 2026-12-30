@@ -1,6 +1,6 @@
 // Records the demo video from a running site.
-//   BASE_URL=https://… node scripts/video.mjs            final video, needs docs/video/evidence.json
-//   BASE_URL=http://localhost:3100 node scripts/video.mjs --draft   rehearsal without survey figures
+//   BASE_URL=https://… node scripts/video.mjs            final video
+//   BASE_URL=http://localhost:3100 node scripts/video.mjs --draft   rehearsal, saved to tmp/
 // Output: docs/video/dormloop-demo.mp4 (or tmp/draft.mp4) and an .srt next to it.
 // Both phones are the real site in iframes; only the text around them is drawn here.
 import { execFileSync } from "node:child_process";
@@ -15,10 +15,9 @@ const frames = `${dir}/tmp/frames`;
 await rm(frames, { recursive: true, force: true });
 await mkdir(frames, { recursive: true });
 
-/** { "lines": ["47 answers from one KPI dorm, 30 Dec – 2 Jan", "…"] }, written only from the real survey. */
+/** Optional { "lines": ["…"] }, written only from a real poll. Without it the slide shows the author's own observation. */
 const evidence = await readFile(`${dir}/evidence.json`, "utf8").then(JSON.parse, () => null);
-if (!evidence && !draft) throw new Error("docs/video/evidence.json is missing: add the real survey results or use --draft.");
-const lines = evidence?.lines ?? ["DRAFT: survey results go here"];
+const lines = evidence?.lines ?? ["I live in a dorm and see this problem myself", "No survey has been carried out yet", "A pilot will show how many residents share it"];
 
 const stage = `<!doctype html><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#10233a;color:#fff;font:400 34px/1.4 "Segoe UI",system-ui,sans-serif}
@@ -127,11 +126,11 @@ await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 
 // 1. Problem and evidence
 await say("I live in a student dorm in Kyiv. We share a few washing machines, and the queue lives in a group chat.", 8);
 await show(
-  "<h1>What goes wrong</h1><ul><li>Messages get lost in a chat with hundreds of people</li><li>Finished laundry blocks a machine</li><li>You walk down just to check if one is free</li></ul>",
+  "<h1>What goes wrong</h1><ul><li>Messages get lost in a large group chat</li><li>Finished laundry blocks a machine</li><li>You walk down just to check if one is free</li></ul>",
 );
 await say("Messages get lost. Finished laundry blocks machines. People walk down just to check.", 9);
-await show(`<h1>What my neighbours said</h1><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`);
-await say(evidence ? "I asked my neighbours. These are their real answers." : "DRAFT. This slide waits for real survey answers.", 10);
+await show(`<h1>${evidence ? "What my neighbours said" : "What I know so far"}</h1><ul>${lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`);
+await say(evidence ? "I asked my neighbours in the dorm chat. These are their real answers." : "This is my own observation from living in a dorm. I have not carried out a survey yet.", 10);
 
 // 2. Two phones
 await show(null);

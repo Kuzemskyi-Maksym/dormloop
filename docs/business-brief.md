@@ -13,7 +13,7 @@ A QR code on the laundry door opens a live page: free, busy until 14:20, or wait
 ## Evidence
 
 <!-- EVIDENCE:START -->
-**Not collected yet.** A survey of dorm residents is being prepared. Until it closes, the problem above is my own experience and a hypothesis.
+**My own observation.** I live in a dorm and see this problem myself: laundry left in finished machines, wasted trips, and queue messages lost in the chat. **No survey has been carried out yet**, so I cannot say how many residents share it. The pilot below is meant to find out.
 <!-- EVIDENCE:END -->
 
 ## Market
