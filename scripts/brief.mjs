@@ -8,7 +8,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.setContent(`<!doctype html><html lang="en"><title>DormLoop business brief</title><style>
 @page{size:A4;margin:11mm 15mm}
-body{margin:0;font:11.6pt/1.38 "Segoe UI",Arial,sans-serif;color:#10233a}
+body{margin:0;font:11.2pt/1.36 "Segoe UI",Arial,sans-serif;color:#10233a}
 h1{font-size:20pt;margin:0 0 1mm;color:#1546d8}h1+p{margin:0;color:#4a5f75}
 h2{font-size:13pt;margin:2.6mm 0 .4mm}p,ul{margin:0}ul{padding-left:5mm}
 small{display:block;margin-top:2.5mm;padding-top:1.5mm;border-top:1px solid #c5d3dd;font-size:9pt;line-height:1.3;color:#4a5f75}
