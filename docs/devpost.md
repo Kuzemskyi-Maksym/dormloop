@@ -9,12 +9,12 @@ Copy each part into the matching field. Replace everything in [BRACKETS] first.
 **Track:** Community and Social Good
 
 **Try it out:**
-- [LIVE URL]/?lang=en
+- https://dormloop-two.vercel.app/?lang=en
 - https://github.com/Kuzemskyi-Maksym/dormloop
 
 **Video:** [YOUTUBE URL]
 
-**Business brief:** docs/business-brief.pdf in the repository, [BRIEF URL]
+**Business brief:** docs/business-brief.pdf in the repository, https://github.com/Kuzemskyi-Maksym/dormloop/blob/main/docs/business-brief.pdf
 
 ## About the project
 
@@ -37,7 +37,7 @@ There is also a board for lending things like an iron or an extension cord, and 
 ### How to test it
 
 No account is needed.
-1. Open [LIVE URL]/?lang=en and tap "Try the demo".
+1. Open https://dormloop-two.vercel.app/?lang=en and tap "Try the demo".
 2. Tap "Open as a second phone". The second tab acts as another resident.
 3. Take washer 1 for one minute in the first tab and watch the second.
 4. "Admin page" at the top of the demo opens the admin view.

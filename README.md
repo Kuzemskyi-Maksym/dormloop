@@ -8,7 +8,7 @@ Built for the VentureForge: Winter Break Startup Challenge, track Community and 
 |---|---|---|
 | ![Laundry page](docs/screenshots/2-laundry.png) | ![Dialog](docs/screenshots/3-take-a-machine.png) | ![Things board](docs/screenshots/4-things-board.png) |
 
-**Live demo:** not deployed yet. <!-- LIVE URL -->
+**Live demo:** [dormloop-two.vercel.app](https://dormloop-two.vercel.app/?lang=en). [Demo video](docs/video/dormloop-demo.mp4), [business brief](docs/business-brief.pdf), [QR poster](docs/screenshots/6-poster.png).
 
 ## Problem
 

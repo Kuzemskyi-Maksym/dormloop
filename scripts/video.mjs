@@ -3,9 +3,12 @@
 //   BASE_URL=http://localhost:3100 node scripts/video.mjs --draft   rehearsal, saved to tmp/
 // Output: docs/video/dormloop-demo.mp4 (or tmp/draft.mp4) and an .srt next to it.
 // Both phones are the real site in iframes; only the text around them is drawn here.
-import { execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { chromium } from "@playwright/test";
 
 const base = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, "");
@@ -217,25 +220,33 @@ await Promise.all(writes);
 // ---------------------------------------------------------------- encoding
 
 const start = cues[0].from;
-const list = ["ffconcat version 1.0"];
-shots.forEach((s, i) => {
-  const from = Math.max(s.at, start);
-  const to = shots[i + 1]?.at ?? end;
-  if (to > from) list.push(`file '${s.file}'`, `duration ${(to - from).toFixed(4)}`);
-});
-list.push(`file '${shots.at(-1).file}'`);
-await writeFile(`${frames}/list.txt`, list.join("\n"));
+const fps = 30;
+/** The screenshot that was on the screen at each output frame, so captions and picture cannot drift apart. */
+async function* timeline() {
+  let i = 0;
+  let loaded = -1;
+  let image;
+  for (let n = 0; n < Math.floor((end - start) * fps); n++) {
+    while (shots[i + 1] && shots[i + 1].at <= start + n / fps) i++;
+    if (loaded !== i) image = await readFile(path.join(frames, shots[(loaded = i)].file));
+    yield image;
+  }
+}
 
 const stamp = (t) => new Date(Math.max(0, t) * 1000).toISOString().slice(11, 23).replace(".", ",");
 const srt = cues.map((c, i) => `${i + 1}\n${stamp(c.from - start)} --> ${stamp(c.to - start)}\n${c.text}\n`).join("\n");
 const out = draft ? `${dir}/tmp/draft` : `${dir}/dormloop-demo`;
 await writeFile(`${out}.srt`, srt);
-execFileSync(
+const ffmpeg = spawn(
   "ffmpeg",
-  ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", `${frames}/list.txt`, "-vf", "fps=30,scale=1920:1080,format=yuv420p",
-    "-t", (end - start).toFixed(2), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", `${out}.mp4`],
-  { stdio: "inherit" },
+  ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", `${fps}`, "-i", "-", "-vf", "scale=1920:1080,format=yuv420p",
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", `${out}.mp4`],
+  { stdio: ["pipe", "inherit", "inherit"] },
 );
+const closed = once(ffmpeg, "close");
+await pipeline(Readable.from(timeline(), { objectMode: true }), ffmpeg.stdin);
+const [code] = await closed;
+if (code !== 0) throw new Error(`ffmpeg failed with code ${code}`);
 await rm(frames, { recursive: true, force: true });
 const length = end - start;
 console.log(`${out}.mp4: ${length.toFixed(1)} s${length > 180 ? " (TOO LONG, the limit is 3 minutes)" : ""}`);
