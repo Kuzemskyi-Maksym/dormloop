@@ -186,4 +186,14 @@ describe("push endpoints", () => {
       expect(s.isPushEndpoint(bad), bad).toBe(false);
     }
   });
+
+  it("saves a browser's subscription and moves it to the latest device id", async () => {
+    const endpoint = "https://fcm.googleapis.com/fcm/send/abc";
+    const subscription = { endpoint, keys: { p256dh: "key", auth: "auth" } };
+    await s.saveSubscription(db, anna, { subscription, lang: "en" });
+    await s.saveSubscription(db, bohdan, { subscription, lang: "uk" });
+    const rows = await db.select("push_subs", [["endpoint", "eq", endpoint]]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ device_id: bohdan, p256dh: "key", auth: "auth", lang: "uk" });
+  });
 });

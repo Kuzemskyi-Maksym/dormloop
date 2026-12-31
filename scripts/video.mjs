@@ -233,7 +233,7 @@ await writeFile(`${out}.srt`, srt);
 execFileSync(
   "ffmpeg",
   ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", `${frames}/list.txt`, "-vf", "fps=30,scale=1920:1080,format=yuv420p",
-    "-t", (end - start).toFixed(2), "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", `${out}.mp4`],
+    "-t", (end - start).toFixed(2), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", `${out}.mp4`],
   { stdio: "inherit" },
 );
 await rm(frames, { recursive: true, force: true });

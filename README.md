@@ -74,6 +74,7 @@ Without Supabase keys the app runs on PGlite, an embedded Postgres, with the sam
 npm test                          # rules, API logic and RLS on a real embedded Postgres
 npm run build && npm run e2e      # Playwright, two phones in one laundry room
 BASE_URL=https://… npm run e2e    # the same against the live site
+BASE_URL=https://… node scripts/live-check.mjs   # database permissions, Realtime and a real push (needs Chrome)
 npm run lint
 ```
 

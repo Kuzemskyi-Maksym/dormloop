@@ -51,7 +51,7 @@ function supabaseDb(url: string, key: string): Db {
 
 /** Table and column names only ever come from our own code; this guards against mistakes. */
 function ident(name: string): string {
-  if (!/^[a-z_]+$/.test(name)) throw new Error(`Bad identifier: ${name}`);
+  if (!/^[a-z][a-z0-9_]*$/.test(name)) throw new Error(`Bad identifier: ${name}`);
   return `"${name}"`;
 }
 
