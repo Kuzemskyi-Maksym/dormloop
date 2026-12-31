@@ -133,6 +133,10 @@ export function useLive<T>(url: string, topicOf: (data: T) => string) {
       const channel = c
         .channel(`pulse:${topic}`)
         .on("postgres_changes", { event: "*", schema: "public", table: "pulse", filter: `topic=eq.${topic}` }, () => void refresh())
+        // Sent when the server starts listening, also after a reconnect. Changes made before that moment were missed.
+        .on("system", {}, (message: { status?: string }) => {
+          if (message.status === "ok") void refresh();
+        })
         .subscribe();
       stop = () => void c.removeChannel(channel);
     });
