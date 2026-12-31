@@ -87,6 +87,7 @@ const supabase = () =>
 export function useLive<T>(url: string, topicOf: (data: T) => string) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
   const seq = useRef(0);
 
   /** Newer answers win: a slow old response must not overwrite a fresh one. */
@@ -106,24 +107,39 @@ export function useLive<T>(url: string, topicOf: (data: T) => string) {
     }
   }, [url, accept]);
 
+  // Realtime can need several seconds to start, so until it confirms (and after it drops) polling is quick.
+  // The next poll is planned only after an answer, so a slow network never discards every response.
+  const topic = data ? topicOf(data) : null;
+  const pause = topic && !listening ? 2_000 : 20_000;
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    let gone = false;
+    const plan = () => {
+      timer = setTimeout(async () => {
+        if (document.visibilityState === "visible") await refresh();
+        if (!gone) plan();
+      }, pause);
+    };
+    plan();
+    return () => {
+      gone = true;
+      clearTimeout(timer);
+    };
+  }, [refresh, pause]);
+
   useEffect(() => {
     void refresh();
-    const timer = setInterval(() => {
-      if (document.visibilityState === "visible") void refresh();
-    }, hasRealtime ? 20_000 : 1_500);
     const wake = () => {
       if (document.visibilityState === "visible") void refresh();
     };
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("online", wake);
     return () => {
-      clearInterval(timer);
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("online", wake);
     };
   }, [refresh]);
 
-  const topic = data ? topicOf(data) : null;
   useEffect(() => {
     if (!topic || !hasRealtime) return;
     let stop = () => {};
@@ -135,13 +151,17 @@ export function useLive<T>(url: string, topicOf: (data: T) => string) {
         .on("postgres_changes", { event: "*", schema: "public", table: "pulse", filter: `topic=eq.${topic}` }, () => void refresh())
         // Sent when the server starts listening, also after a reconnect. Changes made before that moment were missed.
         .on("system", {}, (message: { status?: string }) => {
+          setListening(message.status === "ok");
           if (message.status === "ok") void refresh();
         })
-        .subscribe();
+        .subscribe((status) => {
+          if (status !== "SUBSCRIBED") setListening(false);
+        });
       stop = () => void c.removeChannel(channel);
     });
     return () => {
       gone = true;
+      setListening(false);
       stop();
     };
   }, [topic, refresh]);
