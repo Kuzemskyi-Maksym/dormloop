@@ -1,6 +1,7 @@
 // Records the demo video from a running site.
 //   BASE_URL=https://… node scripts/video.mjs            final video
 //   BASE_URL=http://localhost:3100 node scripts/video.mjs --draft   rehearsal, saved to tmp/
+//   node scripts/video.mjs --encode   only encodes again what the last run recorded
 // Output: docs/video/dormloop-demo.mp4 (or tmp/draft.mp4) and an .srt next to it.
 // Both phones are the real site in iframes; only the text around them is drawn here.
 import { spawn } from "node:child_process";
@@ -15,9 +16,10 @@ const base = (process.env.BASE_URL ?? "http://localhost:3100").replace(/\/$/, ""
 const draft = process.argv.includes("--draft");
 const dir = "docs/video";
 const frames = `${dir}/tmp/frames`;
+
+async function record() {
 await rm(frames, { recursive: true, force: true });
 await mkdir(frames, { recursive: true });
-
 /** Optional { "lines": ["…"] }, written only from a real poll. Without it the slide shows the author's own observation. */
 const evidence = await readFile(`${dir}/evidence.json`, "utf8").then(JSON.parse, () => null);
 const lines = evidence?.lines ?? ["I live in a dorm and see this problem myself", "No survey has been carried out yet", "A pilot will show how many residents share it"];
@@ -216,9 +218,13 @@ const end = Date.now() / 1000;
 await cdp.send("Page.stopScreencast");
 await browser.close();
 await Promise.all(writes);
+await writeFile(`${frames}/capture.json`, JSON.stringify({ shots, cues, end }));
+}
 
 // ---------------------------------------------------------------- encoding
 
+if (!process.argv.includes("--encode")) await record();
+const { shots, cues, end } = JSON.parse(await readFile(`${frames}/capture.json`, "utf8"));
 const start = cues[0].from;
 const fps = 30;
 /** The screenshot that was on the screen at each output frame, so captions and picture cannot drift apart. */
@@ -240,7 +246,7 @@ await writeFile(`${out}.srt`, srt);
 const ffmpeg = spawn(
   "ffmpeg",
   ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", `${fps}`, "-i", "-", "-vf", "scale=1920:1080,format=yuv420p",
-    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", `${out}.mp4`],
+    "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", `${out}.mp4`],
   { stdio: ["pipe", "inherit", "inherit"] },
 );
 const closed = once(ffmpeg, "close");

@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:08,001
+I live in a student dorm in Kyiv. We share a few washing machines, and the queue lives in a group chat.
+
+2
+00:00:08,006 --> 00:00:17,022
+Messages get lost. Finished laundry blocks machines. People walk down just to check.
+
+3
+00:00:17,027 --> 00:00:27,041
+This is my own observation from living in a dorm. I have not carried out a survey yet.
+
+4
+00:00:27,048 --> 00:00:35,049
+A QR code on the laundry door opens this page. No app, no sign-up. The data here is a labelled demo.
+
+5
+00:00:35,055 --> 00:00:44,060
+Washer 1 is free. I take it, pick a programme and type my room number.
+
+6
+00:00:44,062 --> 00:00:52,071
+The timer starts. The other phone sees it straight away, without a reload.
+
+7
+00:00:52,084 --> 00:01:01,099
+Every washer is taken now, so my neighbour taps “I am next”.
+
+8
+00:01:01,103 --> 00:01:07,111
+I can see that room 305 is waiting for me.
+
+9
+00:01:07,114 --> 00:01:19,119
+Washer 3 finished long ago. After 15 minutes the next person may move the load. Each laundry sets its own rule.
+
+10
+00:01:19,124 --> 00:01:48,621
+For the video I chose a one-minute wash. When it ends, my phone tells me to pick up my things.
+
+11
+00:01:48,626 --> 00:01:54,639
+With notifications on, the reminder is also sent when the page is closed.
+
+12
+00:01:54,643 --> 00:02:05,652
+I pick up my laundry, and room 305 learns at once that the machine is held for them.
+
+13
+00:02:05,683 --> 00:02:15,698
+A floor representative sets this up: add machines, mark a broken one, print the QR poster.
+
+14
+00:02:15,700 --> 00:02:23,720
+Weekly statistics show the busiest hours. This week is made-up demo data.
+
+15
+00:02:23,726 --> 00:02:34,730
+Students never pay. The campus or the student council pays a small yearly fee for admin tools and statistics.
+
+16
+00:02:34,733 --> 00:02:45,736
+Next step: a pilot in one building, to learn whether people keep using it after the first weeks.
+
+17
+00:02:45,749 --> 00:02:53,764
+Open the demo in two tabs and try it yourself. Thank you for watching.
